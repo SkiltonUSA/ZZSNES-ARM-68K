@@ -1,0 +1,22 @@
+[
+  {
+    "artifact": ".context/release-0.7.13-rows/player/pocket.elf",
+    "bytes": 2383316,
+    "sha256": "9662c672c23a9bbf50523cdd94b584d918eb7d20d5b949d36643e0a534800bf3"
+  },
+  {
+    "artifact": "scripts/test_window_hires_arm.py",
+    "bytes": 2823,
+    "sha256": "b90d55cf47746a90ff530d5e107aac69430927859580275fe215123602d6728c"
+  },
+  {
+    "artifact": "scripts/test_scroll_arm.py",
+    "bytes": 3215,
+    "sha256": "bf4ab21d574912ee6dd0235308d9e5ab3a1f35983872ca3ac60581ec3873a8cf"
+  },
+  {
+    "artifact": "tests/controllers/player.c",
+    "bytes": 3527,
+    "sha256": "6702a2a604d09a537a93cb94caca5fe4338cb9c6777356abea6ab874970eebaf"
+  }
+]

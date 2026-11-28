@@ -43,6 +43,27 @@ int main(void){
  }
  fc_controls.joy[0][0]=8;states[1]=JP_TYPE_GAMECTLR|JPF_BUTTON_RED;
  assert(fc_read_buttons()==256); /* Custom SNES A mapping. */
- LowLevelBase=NULL;assert(fc_read_buttons()==0);pad_close();
+ /* Both players must retain independent mappings and simultaneous chords. */
+ ps_controls_default(&fc_controls);fc_controls.second=2;
+ fc_controls.joy[1][0]=8;fc_controls.joy[1][1]=9;
+ for(unsigned a=0;a<128;a++)for(unsigned b=0;b<128;b++){
+  states[1]=states[0]=JP_TYPE_GAMECTLR;unsigned expected1=0,expected2=0;
+  for(unsigned bit=0;bit<7;bit++){
+   if(a&(1u<<bit)){states[1]|=flags[bit];expected1|=1u<<fc_controls.joy[0][bit];}
+   if(b&(1u<<bit)){states[0]|=flags[bit];expected2|=1u<<fc_controls.joy[1][bit];}
+  }
+  assert(fc_read_buttons()==expected1);assert(fc_joy_second==expected2);
+ }
+ const ULONG dirs2[]={JPF_JOY_UP,JPF_JOY_DOWN,JPF_JOY_LEFT,JPF_JOY_RIGHT};
+ for(unsigned a=0;a<16;a++)for(unsigned b=0;b<16;b++){
+  states[1]=states[0]=JP_TYPE_GAMECTLR;
+  for(unsigned bit=0;bit<4;bit++){if(a&(1u<<bit))states[1]|=dirs2[bit];if(b&(1u<<bit))states[0]|=dirs2[bit];}
+  assert(fc_read_buttons()==(a<<4));assert(fc_joy_second==(b<<4));
+ }
+ unsigned mouse_reads=reads[0];fc_controls.second=0;states[1]=0;
+ assert(fc_read_buttons()==0&&fc_joy_second==0&&reads[0]==mouse_reads);
+ fc_controls.second=2;LowLevelBase=NULL;
+ assert(fc_read_buttons()==0&&fc_joy_second==0);pad_close();
+ puts("PASS two-player input: 16384 independent button pairs, 256 direction pairs, custom P2 mapping, disable/release and no-library fallback");
  puts("PASS player: USB/CD32 and native CD32 mappings, directions, two-button pads, keyboard, no mouse-port reads or USB claims");
 }

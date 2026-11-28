@@ -3,6 +3,8 @@
 <!-- current-release -->
 
 [Remaining work and validation limits](docs/roadmap.md). Historical results retain their tested build labels.
+[Extended high-resolution, scrolling and two-player automated checks](docs/validation/video-input-extension/README.md)
+pass on the recorded 0.7.13 player; physical gameplay/listening acceptance remains separate.
 ## Current release — 0.7.13 Beta
 
 [Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v0.7.13-beta) · [Changes and installation](docs/release-notes.md)

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — video and input validation
+
+- Require explicit recorded builds for ARM scrolling/high-resolution fixtures.
+  Extend coverage to 448/478-line sources, both-axis scrolling, 1×/2×/3× windows,
+  pixel formats and two-player chord combinations. Production player unchanged.
+  [Results and limits](docs/validation/video-input-extension/README.md).
+
 ## Unreleased — offset-background renderer experiment
 
 - Add an isolated mode/tile-size-specialized offset renderer and native differential

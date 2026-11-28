@@ -21,9 +21,14 @@ checks are complete. [Release evidence](validation/release-0.7.13/README.md).
    and FX3 checks. Existing gates and fixture passes do not prove every game.
 3. **Video:** broaden high-resolution/interlace and scrolling checks; preserve
    colour math, sprite clipping and pixel-aspect behaviour during optimisation.
+   The recorded 0.7.13 player now passes expanded 448/478-line source conversion,
+   scrolling, scaling and pixel-format ARM tests. Actual game interlace and
+   physical scanout remain separate. [Coverage](validation/video-input-extension/README.md).
 4. **Audio/input:** extend long-session and listening checks for Paula/AHI/AX,
    two-player controllers and pause/resume. Correct PCM publication is already
    implemented; starvation is a separate production/scheduling problem.
+   Two-player software coverage now includes 16,384 button-chord pairs and
+   256 direction pairs; physical two-player acceptance is still pending.
 5. **Persistence:** broaden SRAM/state recovery and legacy-state coverage.
    SRAM persistence on clean exit already exists.
 6. **Release provenance:** keep source, player hashes, launcher, README and signed
