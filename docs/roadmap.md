@@ -39,3 +39,7 @@ synthesis is retained; selecting a lower output rate does not remove SPC700/DSP
 emulation. No Next AY/TurboSound firmware dependency is introduced.
 
 [Current released-player audio checks](audio-release-check.md).
+
+[Extended audio delivery checks](validation/audio-long/README.md) compare two
+18,000-frame runs of the unchanged production player, with and without bridge
+polling. These are delivery/lifecycle checks; listening remains pending.

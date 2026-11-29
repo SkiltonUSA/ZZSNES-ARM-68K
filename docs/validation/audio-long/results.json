@@ -1,0 +1,39 @@
+[
+  {
+    "core": "snes",
+    "frames": 18000,
+    "windowed": 0,
+    "resume": 0,
+    "binary_sha256": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2",
+    "pass": true,
+    "starvations": 18,
+    "silence_queued": 166,
+    "elapsed_us": 306277722,
+    "core_total_us": 124645289,
+    "error": 0,
+    "case": "polled",
+    "game": "Chrono Trigger from reset, fullscreen",
+    "pcm_queued": 9624880,
+    "pcm_submitted": 9624880,
+    "pcm_completed": 9624880
+  },
+  {
+    "core": "snes",
+    "frames": 18000,
+    "windowed": 0,
+    "resume": 0,
+    "binary_sha256": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2",
+    "pass": true,
+    "no_bridge_requests_first_seconds": 330,
+    "starvations": 0,
+    "silence_queued": 34,
+    "elapsed_us": 303266743,
+    "core_total_us": 124648206,
+    "error": 0,
+    "case": "quiet",
+    "game": "Chrono Trigger from reset, fullscreen",
+    "pcm_queued": 9624880,
+    "pcm_submitted": 9624880,
+    "pcm_completed": 9624880
+  }
+]
