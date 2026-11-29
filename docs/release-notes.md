@@ -1,23 +1,11 @@
-# ZZSNES 0.7.13 Beta
+# ZZSNES 1.0.0 Beta
 
-Application/launcher version: **0.7.13-dev**. AmiPkg version: **0.7.13-dev**.
+Application version: **1.0.0 Beta**. AmiPkg: **1.0.0-beta**.
 
-## Changes
+This release refreshes the launcher and installation package. Recorded emulation players and defaults are retained; no new performance gain or complete compatibility is claimed. Player build IDs and hashes are recorded in [package identities](installer-refresh-inputs.json).
 
-- Corrected flipped-tile clipping and batched complete-row rendering, with unchanged guest timing and sound synthesis.
-- Matching rebuilt launcher and player versions, with isolated build records.
-- AmiPkg includes the current README, credits and licence documents.
+Close the application before updating. Run Install and choose the application drawer. The signed offline installer checks dependencies and preserves existing settings, media and saves. It does not change firmware or automatically apply overclocking.
 
-Super FX games can still exceed the audio-production budget; Star Fox 2, Stunt Race FX and Doom audio gaps remain unresolved. No pitch, frameskip or emulated clock changes are introduced.
+Every component and installer includes `readme.txt`, `licence.txt` and `about.txt`. See the main README for requirements, supported features and setup links.
 
-## Installation
-
-Extract the LHA and open Install. Choose a writable destination. Close the emulator
-before updating; existing settings, ROMs and saves are preserved. MUI and AHI
-requirements are checked. Clock controls require the optional clock service;
-normal emulation does not. No firmware or clock change happens automatically.
-
-## Validation
-
-[Build identities, model tests and physical checks](validation/release-0.7.13/README.md).
-Listening acceptance is separate from automated delivery and clean-exit checks.
+[Outstanding work and compatibility limits](roadmap.md) · [Release process](release-process.md).

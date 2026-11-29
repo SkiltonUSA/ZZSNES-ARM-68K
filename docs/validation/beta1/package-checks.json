@@ -1,0 +1,11 @@
+{
+  "ZZSNES-1.0.0-beta-amipkg.lha": {
+    "native_signature_and_tamper_rejection": true,
+    "recipes_preserved": true,
+    "retained_executables": 6,
+    "component_member_counts": {
+      "zzsnes": 35
+    },
+    "sha256": "f34d416d57639848eac0aed7e8d594f1e541f16665705b94a353e182c12b02db"
+  }
+}

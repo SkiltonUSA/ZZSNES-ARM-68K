@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 Beta
+
+- Versioned Beta launcher and signed offline AmiPkg release; validated emulation players are retained byte-for-byte and identified separately.
+- Include current README, licence, credits, changelog and documented compatibility limits. Existing settings, games and saves are preserved.
+
+
 ## Unreleased — video and input validation
 
 - Require explicit recorded builds for ARM scrolling/high-resolution fixtures.

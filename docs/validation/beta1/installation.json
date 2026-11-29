@@ -1,0 +1,17 @@
+{
+  "application_version": "1.0.0 Beta",
+  "installer_sha256": "f34d416d57639848eac0aed7e8d594f1e541f16665705b94a353e182c12b02db",
+  "fresh_repeat_production": true,
+  "configuration_preserved": true,
+  "checked_files": {
+    "Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
+    "README.md": "4a56e8f450a3aa8761a6dbb0436412198ce3716a3da1629f8b5fc334eda7c4a4",
+    "Scanlines/Source/vendor/README.md": "deb29b7119d49bcac7bd2aeeeb34a3bb833854f27f5b0c14a37fdc17c6e48dfe",
+    "Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
+    "Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
+    "ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
+    "ZZSNES": "1963a9e90d1a35810892dca5dfb92c8ead3b3f79d87cccb439c5470898da208b",
+    "ZZSnes-FX": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2",
+    "ZZSnes-ui": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2"
+  }
+}

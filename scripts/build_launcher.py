@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--output-dir',type=Path,help='Isolated output within this checkout .context')
  parser.add_argument('--timed-superfx-experiment',action='store_true')
  parser.add_argument('--expanded',action='store_true')
  parser.add_argument('--options-probe',action='store_true')
@@ -16,6 +17,10 @@ def main():
  m=json.loads((ROOT/'docs/current-build.json').read_text());out=ROOT/'.context/launcher-build';lib=out/'library';snapshot=ROOT/m['library_snapshot_dir']
  if args.expanded:out=ROOT/'.context/expanded-launcher-build';lib=out/'library'
  if args.timed_superfx_experiment:out=ROOT/'.context/timed-superfx-launcher-build';lib=out/'library'
+ if args.output_dir:
+  out=args.output_dir.resolve()
+  if not out.is_relative_to(ROOT/'.context'):parser.error('Output must be within .context')
+  lib=out/'library'
  if lib.exists():shutil.rmtree(lib)
  shutil.copytree(snapshot/'build-inputs',lib)
  for header in (snapshot/'source').glob('*.h'):shutil.copy2(header,lib/header.name)

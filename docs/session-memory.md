@@ -1,3 +1,14 @@
+## 1.0.0 Beta production release
+
+Versioned launcher and signed AmiPkg installed in the normal emulator drawer.
+Fresh/repeat/production installation, preserved settings, package/executable
+hashes and MUI open/close checks pass. Runtime players are retained byte-for-byte
+from v0.7.13-beta; their original embedded build IDs remain intact.
+[Release validation](validation/beta1/README.md). No new audio-listening,
+game-compatibility or performance claim. Firmware/startup/global AHI unchanged.
+
+Earlier entries are historical.
+
 ## 0.7.13 Beta installed — 25 November 2026
 
 Matching launcher/player and signed AmiPkg installed in SD032G:Emulator/ZZSNES.
