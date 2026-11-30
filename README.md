@@ -1,16 +1,18 @@
-# ZZSNES — 1.0.0 Beta
+# ZZSNES — 1.0.1 Beta
 
 <!-- current-release -->
 
-**1.0.0 Beta:** refreshed launcher and signed AmiPkg installation. Validated player binaries are retained unchanged with their original build IDs; [package identities](docs/installer-refresh-inputs.json) record their hashes. Known compatibility and experimental-feature limits still apply.
+The main drawer contains the launcher, README, licence and media folders. Settings, players, logs and supporting files are grouped under `Support`. [Folder layout and upgrades](docs/installation-layout.md).
+
+**1.0.1 Beta:** organised installation folders, a fitted Workbench drawer and readable launch panels. Validated player binaries are retained unchanged with their original build IDs; [package identities](docs/installer-refresh-inputs.json) record their hashes. Known compatibility and experimental-feature limits still apply. Media folders have distinct, labelled icons.
 
 
 [Remaining work and validation limits](docs/roadmap.md). Historical results retain their tested build labels.
 [Extended high-resolution, scrolling and two-player automated checks](docs/validation/video-input-extension/README.md)
 pass on the recorded 0.7.13 player; physical gameplay/listening acceptance remains separate.
-## Current release — 1.0.0 Beta
+## Current release — 1.0.1 Beta
 
-[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v1.0.0-beta) · [Changes and installation](docs/release-notes.md)
+[Download the AmiPkg installer](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v1.0.1-beta) · [Changes and installation](docs/release-notes.md)
 
 - Corrected flipped-tile clipping and batched complete-row rendering, with unchanged guest timing and sound synthesis.
 - **Settings → ZZOverclock:** 666.7 MHz or experimental 800 MHz, with Apply and Refresh.
@@ -33,14 +35,14 @@ files, controls, display coordination and batched AHI audio.
 
 This beta needs **96 MiB of allocatable ZZ9000 RAM**, plus display and AmigaOS memory.
 
-**[Download 1.0.0 Beta — AmiPkg installer](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v1.0.0-beta)** ·
+**[Download 1.0.1 Beta — AmiPkg installer](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v1.0.1-beta)** ·
 [Installation](docs/package-manager.md) · [User guide](docs/current-guide.md) ·
 [Changes](CHANGELOG.md) · [Interface gallery](docs/current-interface.md)
 
 **Retained audio improvements:** corrected shared audio-buffer caching, pause/resume priming and AX startup fallback. [ARM fix and validation](docs/arm-audio-publication.md).
 Chrono Trigger capture: **641,658 samples matched the ARM reference, zero differences**.
 
-Published app version: **1.0.0 Beta**.
+Published app version: **1.0.1 Beta**.
 
 Includes [USB/CD32, SN30 Pro and Mega Drive controller options](docs/controllers.md).
 Connected-controller validation remains limited; see the setup guide.

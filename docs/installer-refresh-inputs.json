@@ -1,31 +1,19 @@
 {
-  "application_version": "1.0.0 Beta",
-  "package_version": "1.0.0-beta",
-  "launcher_sha256": "1963a9e90d1a35810892dca5dfb92c8ead3b3f79d87cccb439c5470898da208b",
-  "previous_release": "v0.7.13-beta",
-  "base_installer_sha256": "2dff8376bf1bcd47c25d7d844fb7d0402fd615743493d9ba1ede75183000dbc2",
+  "application_version": "1.0.1 Beta",
+  "package_version": "1.0.1-beta",
+  "launcher_sha256": "5058997caac6056ba01f335c92619f178f961cf560c88b88556c8e4982f8a32d",
+  "layout": 1,
+  "base_installer_sha256": "f34d416d57639848eac0aed7e8d594f1e541f16665705b94a353e182c12b02db",
   "retained_executables": {
-    "ZZSNES/Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
-    "ZZSNES/Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
-    "ZZSNES/Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
-    "ZZSNES/ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
-    "ZZSNES/ZZSnes-FX": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2",
-    "ZZSNES/ZZSnes-ui": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2"
+    "ZZSNES/Support/Runtime/Install-Scanlines": "cf300fb5169aefd224205fa14feaf79eac18c933ecc37300e5250ae8205ed00a",
+    "ZZSNES/Support/Runtime/Scanlines/ZZScanlines": "973a23c9bf0a867cba8fe8ed069baeaf90a632ac47ed32a7f5635197492e5757",
+    "ZZSNES/Support/Runtime/Scanlines/ZZScanlinesGUI": "5eeabbb5a691ee5d6c99e134b9e5909599415f2a6d35961c4f2150f158d0cedd",
+    "ZZSNES/Support/Runtime/ZZClock": "b0ab72855e3e1aa9e5a9cf072ff3f7e2892b70f4b2b7193f000ff26381edf4d0",
+    "ZZSNES/Support/Runtime/ZZSnes-FX": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2",
+    "ZZSNES/Support/Runtime/ZZSnes-ui": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2"
   },
-  "player_policy": "Exact validated runtime executables retained. Their original embedded versions remain distinct from the current launcher/package version.",
-  "release_tag": "v1.0.0-beta",
+  "player_policy": "Exact accepted 1.0.0 runtime executables; launcher/install paths changed.",
+  "release_tag": "v1.0.1-beta",
   "launcher_member": "ZZSNES/ZZSNES",
-  "readme_member": "ZZSNES/README.md",
-  "replacements": {
-    "zzsnes": {
-      "ZZSNES/CHANGELOG.md": "07e472d8023fcfee0bf46a1f077512edfe9adcd09596904b13d65d7dbad20198",
-      "ZZSNES/Changes.md": "07e472d8023fcfee0bf46a1f077512edfe9adcd09596904b13d65d7dbad20198",
-      "ZZSNES/README.md": "4a56e8f450a3aa8761a6dbb0436412198ce3716a3da1629f8b5fc334eda7c4a4",
-      "ZZSNES/ReadMe.txt": "4a56e8f450a3aa8761a6dbb0436412198ce3716a3da1629f8b5fc334eda7c4a4",
-      "ZZSNES/Release-notes.md": "cfc7c6f4e9fbc4c691439b78e07a32bc338d383aee17000e1c1f73c26daded7d",
-      "ZZSNES/Version.txt": "7b86046007469d29553edae680a512ea7688d603a4e94b70241f62d4a89e1b44",
-      "ZZSNES/ZZSNES": "1963a9e90d1a35810892dca5dfb92c8ead3b3f79d87cccb439c5470898da208b",
-      "ZZSNES/Release-builds.json": "65ab67f2ebbe70654d7590a415b51856d07b1e84dffea15910eb8706f7ae4e70"
-    }
-  }
+  "readme_member": "ZZSNES/readme.txt"
 }

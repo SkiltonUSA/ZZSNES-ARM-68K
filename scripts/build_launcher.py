@@ -38,6 +38,8 @@ def main():
   prepare_launcher(lib)
  from prepare_audio_window import prepare_launcher as prepare_window
  prepare_window(lib)
+ from prepare_install_layout import prepare as prepare_layout
+ prepare_layout(lib)
  runtime=json.loads(os.environ.get('BETA_CONTAINER_COMMAND','["podman","--connection","nuflix-converter-root","run","--rm","--platform","linux/amd64"]'))
  flags=[];target=out/m['console']
  if args.probe:

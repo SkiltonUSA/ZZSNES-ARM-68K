@@ -1,0 +1,25 @@
+{
+  "version": "1.0.1",
+  "scope": "Launcher, saved Workbench drawer view and installation paths; retained player/core binaries.",
+  "outputs": {
+    "ZZSNES": "5058997caac6056ba01f335c92619f178f961cf560c88b88556c8e4982f8a32d",
+    "ZZDocIcons": "a33499e09644215493f40a0cfbeb8de26691b866d6e4834ae25fd3a5e620c187",
+    "ZZOrganize": "a7450765368d23a5383b38a5c263a69816a49ff5ae345a2658deac9c6bfc7dc6"
+  },
+  "status": "Installed production package: executable/document hashes and AmiPkg doctor pass; configuration hashes preserved.",
+  "installer_sha256": "0773a21021d4aad2c499634ccfedf7bc3c6c7ffdc6355d00d3e4cb8b655fadd2",
+  "installed_files_verified": [
+    "Support/PackageManager/ZZDocIcons",
+    "Support/PackageManager/ZZOrganize",
+    "Support/Runtime/Install-Scanlines",
+    "Support/Runtime/Scanlines/ZZScanlines",
+    "Support/Runtime/Scanlines/ZZScanlinesGUI",
+    "Support/Runtime/ZZClock",
+    "Support/Runtime/ZZSnes-FX",
+    "Support/Runtime/ZZSnes-ui",
+    "ZZSNES",
+    "licence.txt",
+    "readme.txt"
+  ],
+  "configuration_hashes_preserved": true
+}
