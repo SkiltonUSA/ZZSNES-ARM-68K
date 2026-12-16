@@ -19,3 +19,15 @@ again left all three sample files readable at their expected locations.
 - Installer SHA-256 `4d6effb2adac1fa020ea572db9ccf29792bd8636442c23b0e54435a825ec0b72`
 - [Launcher and retained player identities](../../installer-refresh-inputs.json)
 - [Layout and performance measurements](../../sidebar-validation.md)
+
+## Production upgrade
+
+The upgrade from 1.0.1 completed with a clean AmiPkg doctor report.
+The installed launcher opened on Workbench and closed cleanly. The library
+checksum stayed unchanged through installation and the launcher check.
+
+The installed player ran **Contra III** in a window for 180 frames using a
+temporary copy of the cartridge. The runtime mapping check passed, registers
+were restored with zero mismatches and the allocation was released.
+This muted startup check covers launch and exit. Audio quality and longer
+gameplay sessions were outside its scope.

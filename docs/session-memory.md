@@ -1,3 +1,11 @@
+## 1.0.2 Beta production — 16 December 2026
+
+The signed 1.0.2 AmiPkg passed fresh and repeat installs and a 1.0.1
+production upgrade. The Workbench library opened and closed with the same
+configuration checksum. The retained 0.7.13 player completed a muted
+180-frame windowed startup check with Contra III. Core1 returned idle.
+[Installation and runtime checks](validation/sidebar-102/production.md).
+
 ## 1.0.0 Beta production release
 
 Versioned launcher and signed AmiPkg installed in the normal emulator drawer.
