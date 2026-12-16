@@ -42,6 +42,9 @@ if a.installer:
  member=record['launcher_member'];data=payload[member]
  assert hashlib.sha256(data).hexdigest()==record['launcher_sha256'], 'Installed launcher differs'
  assert version.encode() in data, 'Installed launcher has stale version'
+ for name in ('current-guide.md', 'sidebar-validation.md'):
+  guide=record['launcher_member'].split('/')[0]+'/Support/Docs/'+name
+  assert payload[guide]==(R/'docs'/name).read_bytes(), 'Stale installer guide: '+name
  assert record['release_tag'].encode() in payload[record['readme_member']], 'Installed README is stale'
  assert len(payload)==len({n.lower() for n in payload}), 'Case-insensitive duplicate path'
  assert sum(n.rsplit('/',1)[-1]==member.rsplit('/',1)[-1] for n in payload)==1, 'Duplicate launcher location'

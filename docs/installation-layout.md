@@ -5,11 +5,10 @@ The main drawer contains `ZZSNES` and its Workbench icon, `readme.txt`,
 
 | Location | Contents |
 | --- | --- |
-| ROMs | Cartridge ROMs or model system ROMs |
-| Games, Programs, Disks, Music, Shared | Media used by the models that support it; existing paths are preserved |
+| ROMs | Game cartridges and single-ROM ZIP archives |
 | Artwork, Snapshots | User images and game previews, where supported |
-| Support/Config | Library, model presets, audio/controller preferences and installation marker |
-| Support/Runtime | Recorded players and their runtime dependencies; Players, Assets, Scanlines and Tools remain grouped beneath it |
+| Support/Config | Library, audio/controller preferences and installation marker |
+| Support/Runtime | Player binaries, supporting files and scanline tools |
 | Support/States | Save states and their associated metadata |
 | Support/Logs | Session and diagnostic logs |
 | Support/Cache | Temporary launch scripts and import data |

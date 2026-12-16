@@ -1,14 +1,10 @@
 # ZZSNES user guide
 
-Use the [offline installer](package-manager.md), or extract the manual ZIP into a writable drawer and open **ZZSNES**. Keep the player
-executable beside it. When upgrading, retain your ROMs, States, Snapshots and
-Library.cfg; older library settings are read automatically.
-
-The TF4060 is part of the test machine, not a requirement. Host executables
-target 68020 instructions; the ZZ9000 Cortex-A9 runs emulation. A faster 68k
-helps OS, I/O and audio servicing. Performance on a 68030 is not yet verified.
-
-The [compact launcher update](compact-interface.md) is in development; published release archives retain their previous layout.
+Use the [offline installer](package-manager.md) and open **ZZSNES**.
+Keep [Support](installation-layout.md) under the app drawer. It contains
+the players, settings, logs and save states. The library uses
+`Support/Config/Library.cfg`. Choose a page in the sidebar or select
+the info icon for About. **Save settings** sits below the sidebar.
 
 ## Games
 
@@ -16,19 +12,18 @@ See [controller setup](controllers.md) for USB, CD32 and Mega Drive options.
 
 Select a game, then use **Launch** in the bottom bar. It stays visible on every
 page, so you can adjust settings and launch without returning to Games.
-The **Save states** tab contains the resume and save-slot controls.
+The **Save states** page contains the resume and save-slot controls.
 The Games page shows the current launch settings beneath the preview.
 
-**Add** selects a ROM; **ROM Manager / Import ROMs** scans a chosen drawer or drive.
-Search sits above the game list. Search updates shortly after typing stops; Return applies it
-immediately. Up/Down selects a game; a letter jumps to the first matching title.
+Use **Add** for one ROM or **ROM Manager → Import ROMs** to scan a drawer or drive.
+Search sits above the game list. Search updates shortly after typing stops. Return applies it
+immediately. Up/Down selects a game. A letter jumps to the first matching title.
 **Rename** changes its library title while preserving its filename and saves.
 
 **Delete** asks Yes/No, then removes the ROM file and its associated battery saves,
 library save states and captured snapshot. Imported artwork is not deleted.
 
-The library grows with available memory; there is no fixed ROM-count limit.
-Use **ROM Manager / Import ROMs** to discover ROMs in a selected directory or USB drive.
+Available memory determines the library size.
 
 ### ZIP cartridges
 
@@ -118,7 +113,7 @@ cost. It does not change game timing or region.
 
 Bulk import scans the selected folder and its subfolders once. Duplicate cleanup
 shows the file being scanned and permits cancellation; ZIP decoding takes longer.
-It removes duplicate library entries, not ROM files or saves. Backup copies
+It removes duplicate library entries and preserves the files and saves. Backup copies
 saves, snapshots and library settings to a new verified folder on a mounted disk
 or USB drive. [Details](rom-manager.md).
 
@@ -144,7 +139,7 @@ entry controls. [Complete settings guide](additional-options.md).
 
 ## Audio output
 
-In Display, choose **Audio output (all games)** and save settings. Auto upgrades
+In Sound, choose **Device** and save settings. Auto upgrades
 an existing Paula unit-0 configuration to per-app 14-bit stereo at 22.05 kHz;
 other configured output devices stay unchanged. Choose Paula 28 kHz for higher
 rate, Configured AHI for system-managed output, or ZZ9000AX for AX-connected
@@ -158,9 +153,8 @@ USB/CD32 controllers mapped in Poseidon: choose **Controllers → USB / CD32 (Po
 
 ## Sound and activity
 
-Choose the output and start-muted option in **Sound**. ZZSNES also places its
-low-pass filter controls here. **Current settings** reports selected configuration,
+Choose the output and start-muted option in **Sound**. The low-pass filter is also here. **Current settings** reports selected configuration,
 not detected hardware; Auto uses the configured output.
 
-**Details** expands the activity history, which records navigation, game selection, settings changes, import/backup
+The activity log below the pages records navigation, game selection, settings changes, import/backup
 actions and player startup/return. It retains the latest 200 messages in memory.

@@ -1,0 +1,29 @@
+[OK]
+LIMITS 392 262 / 1920 800
+LAYOUT screen budget 1024 x 768 compact 0 window 900 x 540
+PAGE 0 Games viewport 744 x 360 content 744 x 360
+SCROLL 0 0
+PAGE 1 Display viewport 728 x 360 content 728 x 498
+SCROLL 0 138
+PAGE 2 Controllers viewport 728 x 360 content 728 x 879
+SCROLL 0 519
+PAGE 3 Save states viewport 728 x 360 content 728 x 388
+SCROLL 0 28
+PAGE 4 Sound viewport 744 x 360 content 744 x 360
+SCROLL 0 0
+PAGE 5 ROM Manager viewport 744 x 360 content 744 x 360
+SCROLL 0 0
+PAGE 6 About viewport 744 x 360 content 744 x 360
+SCROLL 0 0
+PAGE 7 Settings viewport 744 x 360 content 744 x 360
+SCROLL 0 0
+SETTINGS summary 60 rows
+ACTIVITY bounded history 200, Sound and ROM Manager navigation
+CHOICES five audio outputs, fullscreen/1x/2x/3x
+CHOICES Auto USB/Mega Drive, SN30 USB, Mega Drive 6, Amiga/CD32; no input polling
+RESIZE requested 480 x 360 actual 480 x 360
+RESIZE requested 608 x 360 actual 608 x 360
+RESIZE requested 768 x 360 actual 768 x 360
+AUDIO_VISIBLE top=69 bottom=83 viewport=42..402 scroll=0
+LOADING 588 x 226
+LAYOUT PASS errors=0 pages=8

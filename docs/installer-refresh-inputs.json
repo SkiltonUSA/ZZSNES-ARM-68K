@@ -1,7 +1,7 @@
 {
-  "application_version": "1.0.1 Beta",
-  "package_version": "1.0.1-beta",
-  "launcher_sha256": "5058997caac6056ba01f335c92619f178f961cf560c88b88556c8e4982f8a32d",
+  "application_version": "1.0.2 Beta",
+  "package_version": "1.0.2-beta",
+  "launcher_sha256": "8f5c18f6b910bab35cbde424985e5a80e5bbaaaeca1098b49644b07cb8c506aa",
   "layout": 1,
   "base_installer_sha256": "f34d416d57639848eac0aed7e8d594f1e541f16665705b94a353e182c12b02db",
   "retained_executables": {
@@ -13,7 +13,7 @@
     "ZZSNES/Support/Runtime/ZZSnes-ui": "168caa9450eafe0c18a1377416630e409ba979426bcf1c3aaca0af275e8c6bc2"
   },
   "player_policy": "Exact accepted 1.0.0 runtime executables; launcher/install paths changed.",
-  "release_tag": "v1.0.1-beta",
+  "release_tag": "v1.0.2-beta",
   "launcher_member": "ZZSNES/ZZSNES",
   "readme_member": "ZZSNES/readme.txt"
 }

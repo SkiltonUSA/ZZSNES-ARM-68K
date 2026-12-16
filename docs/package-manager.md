@@ -1,6 +1,7 @@
 # ZZSNES offline installer
 
-[Download 0.7.13 Beta](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/tag/v0.7.13-beta). Choose `ZZSNES-0.7.13-dev-amipkg.lha`. No ROMs, firmware or system libraries are included.
+[Download ZZSNES 1.0.2 Beta](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases/download/v1.0.2-beta/ZZSNES-1.0.2-beta-amipkg.lha). The installed launcher guide and validation summary are in `Support/Docs/current-guide.md` and `Support/Docs/sidebar-validation.md`.
+[Published installers](https://github.com/SkiltonUSA/ZZSNES-ARM-68K/releases) · [Folder layout](installation-layout.md)
 
 ## Install
 
@@ -66,21 +67,8 @@ provide complete rollback: retain backups when upgrading. The wrapper reruns
 the scanline installer because amipkg post-script failures are otherwise warnings.
 
 Earlier isolated A4000TX package tests established missing-tool installation and
-existing-tool preservation. Current release archive, signature, executable hashes
-and validation results are recorded in `docs/release-validation.md`.
+existing-tool preservation.
 
 ## Rebuild
 
-```sh
-python3 scripts/build_installer.py
-python3 scripts/package_current.py --build .context/ax-release-build \
-  --fx-build .context/ax-release-build --version 0.7.11-dev --output .context/release
-python3 .context/amipkg-installer/client-src/tools/amipkg-repo-sign keygen /private/path/zzemu
-python3 scripts/package_installer.py .context/release/ZZSNES-0.7.11-dev-beta.zip \
-  --key /private/path/zzemu.secret --output .context/release
-```
-
-The private signing key must stay outside Git and release archives. Player build
-commands and expected executable hashes are in [release-build.json](release-build.json).
-The older `package_amipkg.py` recipe-only workflow remains available for repository
-maintainers; publishing a feed requires amipkg's signed repository workflow.
+See the [release checklist](release-process.md) and [player identities](installer-refresh-inputs.json).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 Beta
+
+- Replace the top tabs with a keyboard-friendly sidebar, a separate About icon and a persistent activity log.
+- Keep the selected title and Launch visible across pages. Group display options and fit the Games page to compact screens.
+- Reuse a sorted index during searches and batch identical preview colours. [Tests and limits](docs/sidebar-validation.md).
+- Retain the existing players, system requirements, ROM compatibility and save formats.
+
 ## 1.0.1 Beta
 
 - Give media folders labelled, purpose-specific icons instead of reusing the launcher logo.

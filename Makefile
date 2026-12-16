@@ -188,3 +188,9 @@ test-audio-publication:
 	.context/audio011-tests/pages
 	$(PYTHON) development/output-quality-20261030/test_worker.py
 	$(PYTHON) development/output-quality-20261030/test_stream.py
+
+.PHONY: test-launcher-work
+test-launcher-work:
+	mkdir -p .context/tests
+	$(CC) -O2 -Wall -Wextra -Werror -Wno-unused-function -Idevelopment/scalable-launcher-20261019/source -Idevelopment/optimisation-20261018/source -Idevelopment/borders-20261016/source tests/launcher_work.c -o .context/tests/launcher-work
+	.context/tests/launcher-work

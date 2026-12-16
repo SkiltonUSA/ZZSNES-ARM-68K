@@ -1,10 +1,10 @@
-/* GPL-3.0-or-later. Match ZZ8-Bit's launcher presentation; never change global preferences. */
+/* GPL-3.0-or-later. Match ZZUAE's launcher presentation; never change global preferences. */
 #include "library_layout.h"
 #include <proto/diskfont.h>
 struct Library *DiskfontBase;
-static struct TextFont *console_font;
+static struct TextFont *console_font,*heading_font;
 static ULONG ui_font(void){return console_font?(ULONG)console_font:(ULONG)MUIV_Font_Normal;}
-static ULONG ui_title_font(void){return (ULONG)MUIV_Font_Normal;}
+static ULONG ui_title_font(void){return heading_font?(ULONG)heading_font:ui_font();}
 static ULONG ui_code_font(void){return (ULONG)MUIV_Font_Fixed;}
 static void style_open(void){
  struct Screen *screen=LockPubScreen(NULL);
@@ -15,10 +15,10 @@ static void style_open(void){
 #endif
  ui_compact=ui_layout.compact;
  struct TextAttr attr={(STRPTR)"helvetica.font",13,FS_NORMAL,FPF_DISKFONT};
- if(!ui_compact){DiskfontBase=OpenLibrary("diskfont.library",36);if(DiskfontBase)console_font=OpenDiskFont(&attr);}
+ if(!ui_compact){DiskfontBase=OpenLibrary("diskfont.library",36);if(DiskfontBase){console_font=OpenDiskFont(&attr);attr.ta_YSize=15;heading_font=OpenDiskFont(&attr);}}
  if(!console_font){attr.ta_Name=(STRPTR)"topaz.font";attr.ta_YSize=8;console_font=OpenFont(&attr);}
 }
-static void style_close(void){if(console_font)CloseFont(console_font);if(DiskfontBase)CloseLibrary(DiskfontBase);}
+static void style_close(void){if(heading_font)CloseFont(heading_font);if(console_font)CloseFont(console_font);if(DiskfontBase)CloseLibrary(DiskfontBase);}
 static Object *ui_button(const char *text){return TextObject,ButtonFrame,
  MUIA_Font,ui_font(),MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_Background,MUII_ButtonBack,
  MUIA_CycleChain,1,MUIA_Text_SetMax,TRUE,MUIA_HorizWeight,0,MUIA_InnerTop,1,MUIA_InnerBottom,1,
@@ -29,10 +29,8 @@ static Object *ui_button(const char *text){return TextObject,ButtonFrame,
 static Object *ui_launch_button(void){return TextObject,ButtonFrame,
  MUIA_Font,ui_font(),MUIA_InputMode,MUIV_InputMode_RelVerify,
  MUIA_Background,(ULONG)"2:rb0b0b0b0,44444444,33333333",
- MUIA_CycleChain,1,MUIA_Text_SetMax,TRUE,MUIA_HorizWeight,0,MUIA_InnerTop,1,MUIA_InnerBottom,1,
+ MUIA_CycleChain,1,MUIA_FixWidth,ui_compact?105:180,MUIA_HorizWeight,0,MUIA_InnerTop,3,MUIA_InnerBottom,3,
  MUIA_Text_PreParse,(ULONG)"\33c\33b",MUIA_Text_Contents,(ULONG)"Launch",End;}
-
-static Object *ui_tab(const char *text){return TextObject,ButtonFrame,MUIA_Font,ui_font(),MUIA_Background,MUII_ButtonBack,MUIA_InputMode,MUIV_InputMode_RelVerify,MUIA_CycleChain,1,MUIA_Text_PreParse,(ULONG)"\33c",MUIA_Text_Contents,(ULONG)text,End;}
 
 #include "about-art.h"
 static Object *ui_about(void){return BodychunkObject,

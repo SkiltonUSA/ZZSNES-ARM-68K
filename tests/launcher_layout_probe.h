@@ -25,8 +25,10 @@ static int layout_probe(void){
  if(native->Width>ZZ_UI_TEST_WIDTH||native->Height>ZZ_UI_TEST_HEIGHT-20)errors++;
  get(pages,MUIA_Group_ChildList,&children);state=children->lh_Head;
  while((scroll=NextObject(&state))){
-  layout_page(page);layout_pump();virt=page?(Object*)value(scroll,MUIA_Scrollgroup_Contents):scroll;
+  layout_page(page);layout_pump();virt=(Object*)value(scroll,MUIA_Scrollgroup_Contents);
   printf("PAGE %u %s viewport %ld x %ld content %lu x %lu\n",page,tabs[page],(long)_mwidth(virt),(long)_mheight(virt),(unsigned long)value(virt,MUIA_Virtgroup_Width),(unsigned long)value(virt,MUIA_Virtgroup_Height));
+  if((ULONG)_mwidth(virt)<value(virt,MUIA_Virtgroup_Width))errors++;
+  if(!page&&(ULONG)_mheight(virt)<value(virt,MUIA_Virtgroup_Height))errors++;
   if(_mwidth(virt)<180||_mheight(virt)<100)errors++;
   SetAttrs(virt,MUIA_Virtgroup_Left,10000,MUIA_Virtgroup_Top,10000,TAG_DONE);layout_pump();
   printf("SCROLL %lu %lu\n",(unsigned long)value(virt,MUIA_Virtgroup_Left),(unsigned long)value(virt,MUIA_Virtgroup_Top));
@@ -38,12 +40,13 @@ static int layout_probe(void){
  for(unsigned i=0;i<220;i++)message("Activity capacity check");
  if(value(status_text,MUIA_List_Entries)!=ACTIVITY_LIMIT)errors++;
  DoMethod(status_text,MUIM_List_Clear);message(LIB_TITLE " compact interface ready");
- {LONG full=_mheight(pages);show_details(1);layout_pump();LONG expanded=_mheight(pages);
- printf("DETAILS open pages=%ld original=%ld show=%lu\n",(long)expanded,(long)full,(unsigned long)value(details_panel,MUIA_ShowMe));
- show_details(0);layout_pump();LONG collapsed=_mheight(pages);
- printf("DETAILS closed pages=%ld show=%lu\n",(long)collapsed,(unsigned long)value(details_panel,MUIA_ShowMe));
- if(expanded>=full||collapsed!=full)errors++;
+ for(unsigned row=0;row<SIDEBAR_COUNT;row++){
+  layout_page(sidebar_pages[row]);layout_pump();
+  if(value(navigation,MUIA_List_Active)!=row||value(pages,MUIA_Group_ActivePage)!=sidebar_pages[row])errors++;
  }
+ layout_page(6);layout_pump();
+ if(value(navigation,MUIA_List_Active)!=(ULONG)MUIV_List_Active_Off)errors++;
+ if(!_mheight(status_text)||!_mwidth(start))errors++;
  settings_refresh();
  if(value(settings_list,MUIA_List_Entries)!=activity_watch_count)errors++;
  printf("SETTINGS summary %u rows\n",activity_watch_count);
@@ -85,7 +88,7 @@ static int layout_probe(void){
  MUI_Redraw(virt,MADF_DRAWOBJECT);layout_pump();
  fflush(stdout);layout_stage("audio");Delay(ZZ_UI_CAPTURE_TICKS);
  layout_page(2);layout_pump();layout_stage("controllers");Delay(ZZ_UI_CAPTURE_TICKS);
- {Object *splash=splash_create(1);struct Window *w=splash?(struct Window*)value(splash,MUIA_Window_Window):NULL;
+ {struct Window *splash=splash_create(1), *w=splash;
   if(!w||w->Width>ZZ_UI_TEST_WIDTH||w->Height>ZZ_UI_TEST_HEIGHT-20)errors++;
   if(w)printf("LOADING %u x %u\n",w->Width,w->Height);
   layout_pump();loading_window=splash;splash_close();

@@ -18,7 +18,9 @@ static int ui_scroll_pages(Object *pages){
  /* Wrap separately: a wide developer page must not widen the library. */
  for(i=0;i<count;i++){
   DoMethod(pages,OM_REMMEMBER,(ULONG)children[i]);
-  scroll=ScrollgroupObject,
+  /* MUI 4+ can hide both bars when a page fits. Older MUI ignores the
+   * optional tag and keeps scroll access in resized windows. */
+  scroll=ScrollgroupObject,MUIA_Scrollgroup_AutoBars,TRUE,
    MUIA_Scrollgroup_FreeHoriz,TRUE,MUIA_Scrollgroup_FreeVert,TRUE,
    MUIA_Scrollgroup_Contents,NewObject(viewport_class->mcc_Class,NULL,
     MUIA_Group_Spacing,0,MUIA_InnerLeft,0,MUIA_InnerRight,0,

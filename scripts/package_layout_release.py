@@ -52,6 +52,9 @@ change(mainid,app+'/'+app,(out/app).read_bytes())
 for n in ['ZZOrganize','ZZDocIcons']:change(mainid,app+'/Support/PackageManager/'+n,(out/n).read_bytes())
 for n,data in m.distribution_documents(r).items():change(mainid,app+('/Support/Docs/' if n=='about.txt' else '/')+n,data)
 for name,source in [('README.md','README.md'),('installation-layout.md','docs/installation-layout.md'),('Release-notes.md','docs/release-notes.md'),('CHANGELOG.md',changelog)]:change(mainid,app+'/Support/Docs/'+name,(r/source).read_bytes())
+# Ship the launcher guide alongside the existing offline release notes.
+for name in ('current-guide.md', 'sidebar-validation.md'):
+ change(mainid, app+'/Support/Docs/'+name, (r/'docs'/name).read_bytes())
 # Avoid two different cased README filenames in a case-insensitive target.
 for ident,files in allfiles.items():
  for name in files:

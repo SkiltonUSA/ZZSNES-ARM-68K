@@ -10,6 +10,7 @@ struct GfxBase *GfxBase;
 struct Library *DataTypesBase;
 #define PREVIEW_W 128
 #define PREVIEW_H 112
+#include "preview_runs.h"
 #define PREVIEW_BYTES (PREVIEW_W*PREVIEW_H*2)
 struct preview_instance {LONG pens[64];UBYTE pixels[PREVIEW_BYTES];int valid;const char *label;};
 static struct MUI_CustomClass *preview_class;
@@ -28,10 +29,25 @@ static ULONG preview_dispatch(struct IClass*cl __asm("a0"),Object*obj __asm("a2"
   m->MinMaxInfo->MinHeight+=preview_height();m->MinMaxInfo->DefHeight+=preview_height();m->MinMaxInfo->MaxHeight+=preview_height();return result;}
  case MUIM_Draw:
   result=DoSuperMethodA(cl,obj,msg);if(!(((struct MUIP_Draw*)msg)->flags&(MADF_DRAWOBJECT|MADF_DRAWUPDATE)))return result;
-  for(unsigned y=0;y<preview_height();y++)for(unsigned x=0;x<preview_width();x++){
-   unsigned at=((y*PREVIEW_H/preview_height())*PREVIEW_W+x*PREVIEW_W/preview_width())*2,p=d->valid?((unsigned)d->pixels[at]<<8)|d->pixels[at+1]:0;
-   LONG pen=d->pens[((p>>14)&3)*16+((p>>9)&3)*4+((p>>3)&3)];if(pen<0)pen=0;
-   SetAPen(_rp(obj),pen);WritePixel(_rp(obj),_mleft(obj)+x,_mtop(obj)+y);
+  {
+   struct RastPort *rp=_rp(obj);
+   unsigned width=preview_width(), height=preview_height();
+   LONG left=_mleft(obj), top=_mtop(obj), current=-1;
+   UBYTE row[PREVIEW_W];
+   if(!d->valid){
+    SetAPen(rp,d->pens[0]<0?0:d->pens[0]);
+    RectFill(rp,left,top,left+width-1,top+height-1);
+   }else for(unsigned y=0;y<height;y++){
+    preview_row(d->pixels+(y*PREVIEW_H/height)*PREVIEW_W*2,width,row);
+    for(unsigned x=0,end;x<width;x=end){
+     end=preview_end(row,x,width);
+     LONG pen=d->pens[row[x]];
+     if(pen<0)pen=0;
+     if(pen!=current){SetAPen(rp,pen);current=pen;}
+     if(end==x+1)WritePixel(rp,left+x,top+y);
+     else RectFill(rp,left+x,top+y,left+end-1,top+y);
+    }
+   }
   }
   if(!d->valid){const char*s=d->label?d->label:"No artwork";SetAPen(_rp(obj),d->pens[63]>=0?d->pens[63]:1);Move(_rp(obj),_mleft(obj)+4,_mtop(obj)+preview_height()/2);unsigned n=strlen(s);while(n&&TextLength(_rp(obj),s,n)>_mwidth(obj)-8)n--;Text(_rp(obj),s,n);}return result;
  }return DoSuperMethodA(cl,obj,msg);

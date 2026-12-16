@@ -42,8 +42,8 @@ Build the launcher and migration helpers in an isolated directory:
 
 ```sh
 python3 scripts/build_install_layout.py --output-dir "$PWD/.context/layout-release"
-python3 scripts/package_layout_release.py --base /path/to/accepted-amipkg.lha \
-  --output-dir "$PWD/.context/layout-release" --version 1.0.1 \
+python3 scripts/package_layout_release.py --base /path/to/ZZSNES-1.0.0-beta-amipkg.lha \
+  --output-dir "$PWD/.context/layout-release" --version 1.0.2 \
   --signing-key /private/release.key --signer /path/to/amipkg-repo-sign \
   --lha /path/to/lha
 ```
